@@ -28,7 +28,9 @@ class SessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('home');
+        return redirect()->route('home')->with([
+            'message' => 'Welcome back, user!'
+        ]);
     }
 
     public function destroy()

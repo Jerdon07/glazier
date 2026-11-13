@@ -49,7 +49,9 @@ class ProductController extends Controller
 
         Auth::user()->notify(new ProductCreated($product));
 
-        return redirect()->route('products.index');
+        return redirect()->route('products.index')->with([
+            'message' => 'Product Created!'
+        ]);
     }
 
     public function edit(Product $product)
