@@ -11,7 +11,7 @@
     'add_recipe_button' => false,
 ])
 
-<div class="card bg-base-100">
+<div class="card bg-base-100 shadow-sm">
     {{-- Header --}}
     <div class="card-body">
         <h2 class="card-title">
