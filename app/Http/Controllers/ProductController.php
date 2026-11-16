@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProductRequest;
+use App\Jobs\NotifyCustomers;
 use App\Models\Ingredient;
 use App\Models\Product;
+use App\Models\User;
 use App\Notifications\ProductCreated;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
@@ -47,7 +50,7 @@ class ProductController extends Controller
 
         $product = Auth::user()->products()->create($request->validated());
 
-        Auth::user()->notify(new ProductCreated($product));
+        (new NotifyCustomers)->handle($product);
 
         return redirect()->route('products.index')->with([
             'message' => 'Product Created!',
