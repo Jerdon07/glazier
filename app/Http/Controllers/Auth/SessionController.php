@@ -29,7 +29,7 @@ class SessionController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('home')->with([
-            'message' => 'Welcome back, user!'
+            'message' => 'Welcome back, user!',
         ]);
     }
 

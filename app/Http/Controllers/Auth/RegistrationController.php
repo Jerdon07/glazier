@@ -28,7 +28,7 @@ class RegistrationController extends Controller
                 'name' => $request->name,
                 'password' => Hash::make($request->password),
             ]);
-    
+
             $user->roles()->attach(
                 Role::where('name', 'customer')->first()
             );
@@ -36,9 +36,8 @@ class RegistrationController extends Controller
             Auth::login($user);
         });
 
-
         return redirect()->route('home')->with([
-            'message' => "Welcome, new user!"
+            'message' => 'Welcome, new user!',
         ]);
     }
 }

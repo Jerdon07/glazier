@@ -38,7 +38,7 @@ class IngredientController extends Controller
         Auth::user()->notify(new IngredientCreated($ingredient));
 
         return redirect()->route('ingredients.index')->with([
-            'message' => 'Ingredient Created!'
+            'message' => 'Ingredient Created!',
         ]);
     }
 
