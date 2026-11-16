@@ -49,8 +49,7 @@ Route::middleware('auth', 'admin')->prefix('ingredients')->name('ingredients.')-
 /* Product Routes */
 Route::middleware('auth')->prefix('products')->name('products.')->group(function () {
     Route::get('/', [ProductController::class, 'index'])->name('index');
-    Route::get('/{product}', [ProductController::class, 'show'])->name('show');
-    
+
     Route::middleware('admin')->group(function () {
         Route::get('/create', [ProductController::class, 'create'])->name('create');
         Route::post('/', [ProductController::class, 'store'])->name('store');
@@ -58,6 +57,8 @@ Route::middleware('auth')->prefix('products')->name('products.')->group(function
         Route::put('/{product}', [ProductController::class, 'update'])->name('update');
         Route::delete('/{product}', [ProductController::class, 'destroy'])->name('destroy');
     });
+
+    Route::get('/{product}', [ProductController::class, 'show'])->name('show');
 
     Route::prefix('{product}/recipes')->name('recipes.')->group(function () {
         /* Recipe Routes */
