@@ -17,7 +17,7 @@ class ProductController extends Controller
         Gate::authorize('viewAny', Product::class);
 
         return view('pages.products.index', [
-            'products' => Auth::user()->products,
+            'products' => Product::all(),
         ]);
     }
 
