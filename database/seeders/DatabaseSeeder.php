@@ -12,14 +12,9 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        User::factory()->create([
-            'name' => 'Jerdon Litaoen',
-            'email' => 'jdlitaoen@gmail.com',
-        ]);
-
-        User::factory(9)->create();
-
         $this->call([
+            RoleSeeder::class,
+            RoleUserSeeder::class,
             ProductSeeder::class,
             IngredientSeeder::class,
             RecipeSeeder::class,
