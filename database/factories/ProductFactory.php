@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Product;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -17,7 +18,7 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::inRandomOrder()->value('id'),
+            'user_id' => User::WhereHas('roles', fn ($q) => $q->where('name', 'owner'))->first()->id,
             'name' => fake()->word(),
             'description' => fake()->sentence(),
             'price' => fake()->numberBetween(20, 50),
