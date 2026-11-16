@@ -18,7 +18,7 @@ class NotifyCustomers implements ShouldQueue
     public function handle(Product $product): void
     {
         $users = User::whereHas('roles', fn (Builder $q) => $q->where('name', 'customer'))->get();
-        
+
         foreach ($users as $user) {
             $user->notify(new ProductCreated($product));
         }

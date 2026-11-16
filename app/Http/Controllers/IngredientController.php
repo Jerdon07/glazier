@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Enums\Enums\IngredientUnitsEnum;
 use App\Http\Requests\IngredientRequest;
 use App\Models\Ingredient;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
 class IngredientController extends Controller
@@ -32,7 +31,7 @@ class IngredientController extends Controller
     {
         Gate::authorize('viewAny', Ingredient::class);
 
-        $ingredient = Ingredient::create($request->validated());
+        Ingredient::create($request->validated());
 
         return redirect()->route('ingredients.index')->with([
             'message' => 'Ingredient Created!',
