@@ -46,33 +46,35 @@
                     <x-lucide-eye class="size-4"/>
                 </a>
 
-                <a 
-                    href="/products/{{ $product->id }}/recipes/create"
-                    data-test="create-button"
-                    class="btn btn-accent btn-soft btn-xs
-                    {{ $add_recipe_button ? 'visible' : 'hidden' }}"
-                >
-                    <x-lucide-plus class="size-4"/>
-                </a>
+                @can('is-owner')
+                    <a 
+                        href="/products/{{ $product->id }}/recipes/create"
+                        data-test="create-button"
+                        class="btn btn-accent btn-soft btn-xs
+                        {{ $add_recipe_button ? 'visible' : 'hidden' }}"
+                    >
+                        <x-lucide-plus class="size-4"/>
+                    </a>
 
-                <a 
-                    href="/products/{{ $product->id }}/edit"
-                    data-test="edit-button"
-                    class="btn btn-info btn-soft btn-xs
-                    {{ $edit_button ? 'visible' : 'hidden' }}"
-                >
-                    <x-lucide-pencil class="size-4"/>
-                </a>
+                    <a 
+                        href="/products/{{ $product->id }}/edit"
+                        data-test="edit-button"
+                        class="btn btn-info btn-soft btn-xs
+                        {{ $edit_button ? 'visible' : 'hidden' }}"
+                    >
+                        <x-lucide-pencil class="size-4"/>
+                    </a>
 
-                <button 
-                    type="submit" 
-                    form="{{ $product->id }}-delete-form"
-                    data-test="delete-button"
-                    class="btn btn-error btn-soft btn-xs
-                    {{ $delete_button ? 'visible' : 'hidden' }}"
-                >
-                    <x-lucide-trash-2 class="size-4"/>
-                </button>
+                    <button 
+                        type="submit" 
+                        form="{{ $product->id }}-delete-form"
+                        data-test="delete-button"
+                        class="btn btn-error btn-soft btn-xs
+                        {{ $delete_button ? 'visible' : 'hidden' }}"
+                    >
+                        <x-lucide-trash-2 class="size-4"/>
+                    </button>
+                @endcan
             </div>
         </div>
     </div>

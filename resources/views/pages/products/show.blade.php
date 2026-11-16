@@ -27,7 +27,9 @@
                     <tr>
                         <th>Recipe</th>
                         <th>Measure</th>
-                        <th>Actions</th>
+                        @can('is-owner')
+                            <th>Actions</th>
+                        @endcan
                     </tr>
                 </thead>
                 <tbody>
@@ -35,22 +37,24 @@
                     <tr>
                         <td class="px-4 md:px-6 py-1">{{ $recipe->ingredient->name }}</td>
                         <td>{{ $recipe->quantity_required }} {{ $recipe->ingredient->unit }}</td>
-                        <td class="flex justify-center space-x-4">
-                            <a 
-                                href="/products/{{ $product->id }}/recipes/{{ $recipe->id }}/edit" 
-                                class="text-blue-600 hover:underline"
-                            >
-                                Edit
-                            </a>
+                        @can('is-owner')
+                            <td class="flex justify-center space-x-4">
+                                <a 
+                                    href="/products/{{ $product->id }}/recipes/{{ $recipe->id }}/edit" 
+                                    class="text-blue-600 hover:underline"
+                                >
+                                    Edit
+                                </a>
 
-                            <button 
-                                type="submit" 
-                                form="{{ $recipe->id }}-delete-form" 
-                                class="text-red-500 cursor-pointer hover:underline"
-                            >
-                                Delete
-                            </button>
-                        </td>
+                                <button 
+                                    type="submit" 
+                                    form="{{ $recipe->id }}-delete-form" 
+                                    class="text-red-500 cursor-pointer hover:underline"
+                                >
+                                    Delete
+                                </button>
+                            </td>
+                        @endcan
                     </tr>
 
                     <form action="/products/{{ $product->id }}/recipes/{{ $recipe->id }}" method="post" id="{{ $recipe->id }}-delete-form">
