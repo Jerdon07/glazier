@@ -50,13 +50,7 @@
                 <button type="submit" class="btn w-full">Mark All As Read</button>
             </form>
         @else
-            
-        @endif
-        @forelse ($notifications as $notification)
-            
-
-        @empty
             <li><span>No unread notifications</span></li>
-        @endforelse
+        @endif
     </div>
 </div>

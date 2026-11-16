@@ -11,7 +11,9 @@ class NotificationController extends Controller
     {
         $notification->markAsRead();
 
-        return redirect()->back();
+        return redirect()->route($notification->data['url'], [
+            $notification->data['prop'] => $notification->data['id'],
+        ]);
     }
 
     public function readAll()

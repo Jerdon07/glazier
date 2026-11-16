@@ -31,9 +31,9 @@ class ProductCreated extends Notification implements ShouldQueue
     {
         return [
             'message' => "Owner created {$this->product->name}",
-            'user' => $notifiable->name,
-            'name' => $this->product->name,
-            'price' => $this->product->price,
+            'url' => 'products.show',
+            'prop' => 'product',
+            'id' => $this->product->id,
         ];
     }
 }
