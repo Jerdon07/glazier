@@ -14,7 +14,7 @@
                     'bg-base-200 shadow-sm rounded-xl' => !$notification->read_at
                 ])>
                     <p>
-                        {{ $notification->data['from'] }}: {{ $notification->data['name'] }}!
+                        {{ $notification->data['message'] }}!
                     </p>
 
                     <div class="flex space-x-2">

@@ -30,7 +30,7 @@ class ProductCreated extends Notification implements ShouldQueue
     public function toArray(object $notifiable): array
     {
         return [
-            'from' => 'Product Created',
+            'message' => "Owner created {$this->product->name}",
             'user' => $notifiable->name,
             'name' => $this->product->name,
             'price' => $this->product->price,
