@@ -45,7 +45,7 @@ class User extends Authenticatable
         return $this->roles()->pluck('name')->contains($name);
     }
 
-    public function isAdmin(): bool
+    public function isOwner(): bool
     {
         return $this->hasRole('owner');
     }

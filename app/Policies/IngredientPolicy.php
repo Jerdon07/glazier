@@ -9,21 +9,21 @@ class IngredientPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->isAdmin();
+        return $user->isOwner();
     }
 
     public function create(User $user): bool
     {
-        return $user->isAdmin();
+        return $user->isOwner();
     }
 
     public function update(User $user, Ingredient $ingredient): bool
     {
-        return $user->isAdmin();
+        return $user->isOwner();
     }
 
     public function delete(User $user, Ingredient $ingredient): bool
     {
-        return $user->isAdmin();
+        return $user->isOwner();
     }
 }

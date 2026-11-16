@@ -37,7 +37,7 @@
     <div class="navbar-end flex-none">
         @auth
             <ul class="menu menu-horizontal flex-nowrap px-1">
-                @cannot('is-admin')
+                @cannot('is-owner')
                     <li>
                         <a 
                             href="{{ route('products.index') }}"
@@ -51,7 +51,7 @@
                     </li>
                 @endcannot
 
-                @can('is-admin')
+                @can('is-owner')
                     <li>
                         <a 
                             href="{{ route('ingredients.index') }}"

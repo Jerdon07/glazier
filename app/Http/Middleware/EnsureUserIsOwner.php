@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Symfony\Component\HttpFoundation\Response;
 
-class EnsureAdminIsFirstUser
+class EnsureUserIsOwner
 {
     /**
      * Handle an incoming request.
@@ -16,7 +16,7 @@ class EnsureAdminIsFirstUser
      */
     public function handle(Request $request, Closure $next): Response
     {
-        Gate::authorize('is-admin');
+        Gate::authorize('is-owner');
 
         return $next($request);
     }
