@@ -8,9 +8,11 @@
             />
 
             {{-- Create Button --}}
-            <a  href="/products/create" class="self-end md:self-auto btn btn-secondary">
-                Add Product
-            </a>
+            @can('is-owner')
+                <a  href="/products/create" class="self-end md:self-auto btn btn-secondary">
+                    Add Product
+                </a>
+            @endcan
         </div>
 
         {{-- Products --}}

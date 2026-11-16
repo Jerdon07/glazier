@@ -37,19 +37,17 @@
     <div class="navbar-end flex-none">
         @auth
             <ul class="menu menu-horizontal flex-nowrap px-1">
-                @cannot('is-owner')
-                    <li>
-                        <a 
-                            href="{{ route('products.index') }}"
-                            @class([
-                                'whitespace-nowrap', 
-                                'bg-base-200 shadow-sm' => request()->routeIs('products.index'),
-                            ])
-                        >
-                            Products
-                        </a>
-                    </li>
-                @endcannot
+                <li>
+                    <a 
+                        href="{{ route('products.index') }}"
+                        @class([
+                            'whitespace-nowrap', 
+                            'bg-base-200 shadow-sm' => request()->routeIs('products.index'),
+                        ])
+                    >
+                        Products
+                    </a>
+                </li>
 
                 @can('is-owner')
                     <li>
