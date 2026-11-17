@@ -14,7 +14,7 @@ class IngredientController extends Controller
         Gate::authorize('viewAny', Ingredient::class);
 
         return view('pages.ingredients.index', [
-            'ingredients' => Ingredient::all(),
+            'ingredients' => Ingredient::query()->paginate(20),
         ]);
     }
 

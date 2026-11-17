@@ -92,5 +92,34 @@
                 </tbody>
             </table>
         </div>
+
+        <div class="w-full flex items-center justify-end space-x-2">
+            
+            <form action="/ingredients" method="get">
+                <input type="hidden" name="page" value="{{ $ingredients->currentPage() - 1 }}">
+                <button 
+                    type="submit" 
+                    @class([
+                        'btn', 
+                        'btn-disabled' => $ingredients->currentPage() <= 1])
+                >
+                    Prev
+                </button>
+            </form>
+
+            <p>{{ $ingredients->currentPage() }}-{{ $ingredients->lastPage() }}</p>
+    
+            <form action="/ingredients" method="get">
+                <input type="hidden" name="page" value="{{ $ingredients->currentPage() + 1 }}">
+                <button 
+                    type="submit" 
+                    @class([
+                        'btn', 
+                        'btn-disabled' => $ingredients->currentPage() >= $ingredients->lastPage()])
+                >
+                    Next
+                </button>
+            </form>
+        </div>
     </div>
 </x-layout>
