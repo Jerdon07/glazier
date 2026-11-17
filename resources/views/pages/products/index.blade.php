@@ -1,4 +1,5 @@
 <x-layout>
+
     <div class="m-4 space-y-6">
         <div class="w-full flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
             {{-- Heading --}}
@@ -39,5 +40,34 @@
             </div>
         </div>
         @endif
+
+        <div class="w-full flex items-center justify-end space-x-2">
+            
+            <form action="/products" method="get">
+                <input type="hidden" name="page" value="{{ $products->currentPage() - 1 }}">
+                <button 
+                    type="submit" 
+                    @class([
+                        'btn', 
+                        'btn-disabled' => $products->currentPage() <= 1])
+                >
+                    Prev
+                </button>
+            </form>
+
+            <p>{{ $products->currentPage() }}-{{ $products->lastPage() }}</p>
+    
+            <form action="/products" method="get">
+                <input type="hidden" name="page" value="{{ $products->currentPage() + 1 }}">
+                <button 
+                    type="submit" 
+                    @class([
+                        'btn', 
+                        'btn-disabled' => $products->currentPage() >= $products->lastPage()])
+                >
+                    Next
+                </button>
+            </form>
+        </div>
     </div>
 </x-layout>

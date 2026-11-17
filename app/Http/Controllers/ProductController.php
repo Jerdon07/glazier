@@ -6,18 +6,19 @@ use App\Http\Requests\ProductRequest;
 use App\Jobs\NotifyCustomers;
 use App\Models\Ingredient;
 use App\Models\Product;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         Gate::authorize('viewAny', Product::class);
 
         return view('pages.products.index', [
-            'products' => Product::all(),
+            'products' => Product::query()->paginate(10),
         ]);
     }
 
