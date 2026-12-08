@@ -28,6 +28,21 @@
             @endif
         </h2>
 
+        {{-- Product Image --}}
+        @if ($product->image)
+            <figure>
+                <img
+                    src="{{ Storage::disk('public')->url($product->image) }}"
+                    alt="{{ $product->name }}"
+                    class="w-full h-48 object-cover rounded-lg"
+                />
+            </figure>
+        @else
+            <figure class="bg-base-200 rounded-lg h-48 flex items-center justify-center">
+                <x-lucide-image class="size-12 text-base-content/30"/>
+            </figure>
+        @endif
+
         {{-- Description --}}
         <p class="text-sm line-clamp-2">
             {{ $product->description }}

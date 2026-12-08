@@ -7,11 +7,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class ProductRequest extends FormRequest
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
-
     protected function prepareForValidation()
     {
         $this->merge([
@@ -29,6 +24,7 @@ class ProductRequest extends FormRequest
             'price' => ['required', 'numeric', 'min:10', 'max:100'],
             'is_available' => ['required', 'boolean'],
             'description' => ['nullable', 'max:600'],
+            'image' => ['nullable', 'image'],
         ];
     }
 }

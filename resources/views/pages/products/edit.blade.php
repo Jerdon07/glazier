@@ -2,6 +2,7 @@
     <form 
         action="/products/{{ $product->id }}"
         method="post"
+        enctype="multipart/form-data"
     >
         <fieldset class="fieldset mx-auto bg-base-100 border-base-300 rounded-box md:w-fit border p-4">
             <legend class="fieldset-legend">Edit your product</legend>
@@ -42,7 +43,18 @@
                 is this available?
             </label>
 
-            <label for="description" class="text-sm">Description</label>
+            {{-- Image --}}
+            <label for="image" class="label">Product Image</label>
+            <input
+                type="file"
+                name="image"
+                id="image"
+                accept="image/*"
+                class="file-input @error('image') file-input-error @enderror"
+            >
+            <x-error name="image"/>
+
+            <label for="description" class="label">Description</label>
             <textarea 
                 name="description" 
                 id="description" 

@@ -13,7 +13,7 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    public function index(Request $request): View
+    public function index(): View
     {
         Gate::authorize('viewAny', Product::class);
 
@@ -45,14 +45,21 @@ class ProductController extends Controller
     public function store(ProductRequest $request)
     {
         Gate::authorize('create', Product::class);
+        
+        $validated = $request->validated();
 
-        $product = Auth::user()->products()->create($request->validated());
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')
+                ->store('products', 'public');
+        }
+
+        $product = Auth::user()->products()->create($validated);
 
         (new NotifyCustomers)->handle($product);
 
-        return redirect()->route('products.index')->with([
-            'message' => 'Product Created!',
-        ]);
+        return redirect()
+            ->route('products.index')
+            ->with('message', 'Product Created!');
     }
 
     public function edit(Product $product)
@@ -68,11 +75,18 @@ class ProductController extends Controller
     {
         Gate::authorize('update', $product);
 
-        $product->update($request->validated());
+        $validated = $request->validated();
 
-        return redirect()->route('products.show', [
-            'product' => $product->id,
-        ]);
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')
+                ->store('products', 'public');
+        }
+
+        $product->update($validated);
+
+        return redirect()
+            ->route('products.show', ['product' => $product->id,])
+            ->with('message', 'Product Updated!');
     }
 
     public function destroy(Product $product)
@@ -81,6 +95,7 @@ class ProductController extends Controller
 
         $product->delete();
 
-        return redirect('products');
+        return redirect('products')
+            ->with('message', 'Product Deleted.');
     }
 }
