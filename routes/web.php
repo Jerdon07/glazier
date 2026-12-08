@@ -22,7 +22,7 @@ Route::get('/dashboard', function (): View {
         'ingredients_count' => Ingredient::count(),
         'latest_products' => Product::latest()->take(5)->get(),
     ]);
-})->middleware('auth');
+})->middleware('auth')->name('dashboard');
 
 /* Registration Routes */
 Route::middleware('guest')->name('register.')->group(function () {
