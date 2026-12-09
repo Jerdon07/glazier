@@ -13,7 +13,15 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'pages.index')->name('home');
+Route::get('/', function (): View {
+    return view('pages.index', [
+        'products' => Product::query()
+            ->where('is_available', true)
+            ->latest()
+            ->take(12)
+            ->get(),
+    ]);
+})->name('home');
 
 Route::get('/dashboard', function (): View {
     return view('pages.dashboard', [
@@ -21,6 +29,8 @@ Route::get('/dashboard', function (): View {
         'products_count' => Product::count(),
         'ingredients_count' => Ingredient::count(),
         'latest_products' => Product::latest()->take(5)->get(),
+        'products_without_recipe' => Product::doesntHave('recipes')->latest()->take(5)->get(),
+        'unavailable_products' => Product::where('is_available', false)->latest()->take(5)->get(),
     ]);
 })->middleware('auth')->name('dashboard');
 

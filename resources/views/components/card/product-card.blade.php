@@ -1,115 +1,68 @@
 @props([
-    'product' => [
-        'name',
-        'description' => '...',
-        'price',
-        'is_available'
-    ],
+    'product',
     'delete_button' => false,
     'show_button' => false,
     'edit_button' => false,
     'add_recipe_button' => false,
 ])
 
-<div class="card bg-base-100 shadow-sm">
-    {{-- Header --}}
-    <div class="card-body">
-        <h2 class="card-title">
-            {{ $product->name }}
+{{-- Menu-board card: image and price lead, owner tools sit quietly in the footer. --}}
+<article @class([
+    'group flex flex-col overflow-hidden rounded-box border border-base-300 bg-base-100',
+    'opacity-70' => ! $product->is_available,
+])>
+    <a href="{{ route('products.show', $product) }}" class="relative block" tabindex="-1" aria-hidden="true">
+        <x-product-thumb :product="$product" class="aspect-[4/3] w-full" />
+        <x-availability-badge :available="$product->is_available" class="absolute left-3 top-3 bg-base-100" />
+    </a>
 
-            @if ($product->is_available)
-                <div class="badge badge-info">
-                    <p class="text-info-content">Available</p>
-                </div>
-            @else
-                <div class="badge badge-error">
-                    <p class="text-error-content">Closed</p>
-                </div>
-            @endif
-        </h2>
+    <div class="flex flex-1 flex-col gap-1 p-4">
+        <div class="flex items-baseline justify-between gap-3">
+            <h2 class="truncate font-semibold">
+                <a href="{{ route('products.show', $product) }}" class="hover:underline">{{ $product->name }}</a>
+            </h2>
+            <x-price :amount="$product->price" class="shrink-0 font-semibold text-primary" />
+        </div>
 
-        {{-- Product Image --}}
-        @if ($product->image)
-            <figure>
-                <img
-                    src="{{ Storage::disk('public')->url($product->image) }}"
-                    alt="{{ $product->name }}"
-                    class="w-full h-48 object-cover rounded-lg"
-                />
-            </figure>
-        @else
-            <figure class="bg-base-200 rounded-lg h-48 flex items-center justify-center">
-                <x-lucide-image class="size-12 text-base-content/30"/>
-            </figure>
+        @if ($product->description)
+            <p class="line-clamp-2 text-sm text-base-content/70">{{ $product->description }}</p>
         @endif
 
-        {{-- Description --}}
-        <p class="text-sm line-clamp-2">
-            {{ $product->description }}
-        </p>
-
-        <div class="card-actions justify-between">
-            <p>₱{{ $product->price }}</p>
-
-            <div class="flex space-x-2">
-                <a 
-                    href="/products/{{ $product->id }}"
-                    data-test="show-button"
-                    class="btn btn-soft btn-xs
-                    {{ $show_button ? 'visible' : 'hidden' }}"
-                >
-                    <x-lucide-eye class="size-4"/>
-                </a>
+        @if ($show_button || $edit_button || $delete_button || $add_recipe_button)
+            <div class="mt-auto flex items-center justify-end gap-1 pt-3">
+                @if ($show_button)
+                    <a href="{{ route('products.show', $product) }}" data-test="show-button" class="btn btn-ghost btn-sm btn-square" aria-label="View {{ $product->name }}">
+                        <x-lucide-eye class="size-4" />
+                    </a>
+                @endif
 
                 @can('is-owner')
-                    <a 
-                        href="/products/{{ $product->id }}/recipes/create"
-                        data-test="create-button"
-                        class="btn btn-accent btn-soft btn-xs
-                        {{ $add_recipe_button ? 'visible' : 'hidden' }}"
-                    >
-                        <x-lucide-plus class="size-4"/>
-                    </a>
-
-                    <a 
-                        href="/products/{{ $product->id }}/edit"
-                        data-test="edit-button"
-                        class="btn btn-info btn-soft btn-xs
-                        {{ $edit_button ? 'visible' : 'hidden' }}"
-                    >
-                        <x-lucide-pencil class="size-4"/>
-                    </a>
-
-                    <button 
-                        type="submit" 
-                        form="{{ $product->id }}-delete-form"
-                        data-test="delete-button"
-                        class="btn btn-error btn-soft btn-xs
-                        {{ $delete_button ? 'visible' : 'hidden' }}"
-                    >
-                        <x-lucide-trash-2 class="size-4"/>
-                    </button>
+                    @if ($add_recipe_button)
+                        <a href="{{ route('products.recipes.create', $product) }}" data-test="create-button" class="btn btn-ghost btn-sm btn-square" aria-label="Add ingredient to recipe">
+                            <x-lucide-plus class="size-4" />
+                        </a>
+                    @endif
+                    @if ($edit_button)
+                        <a href="{{ route('products.edit', $product) }}" data-test="edit-button" class="btn btn-ghost btn-sm btn-square" aria-label="Edit {{ $product->name }}">
+                            <x-lucide-pencil class="size-4" />
+                        </a>
+                    @endif
+                    @if ($delete_button)
+                        <button type="submit" form="{{ $product->id }}-delete-form" data-test="delete-button" class="btn btn-ghost btn-sm btn-square text-error" aria-label="Delete {{ $product->name }}">
+                            <x-lucide-trash-2 class="size-4" />
+                        </button>
+                    @endif
                 @endcan
             </div>
-        </div>
+        @endif
     </div>
 
-    
-    
-    <div>
-        <div class="flex justify-between">
-            <div class="text-sm">
-                
-            </div>
-
-            <div class="flex">
-                
-            </div>
-        </div>
-    </div>
-
-    <form action="/products/{{ $product->id }}" method="post" id="{{ $product->id }}-delete-form">
-        @csrf
-        @method('DELETE')
-    </form>
-</div>
+    @can('is-owner')
+        @if ($delete_button)
+            <form action="{{ route('products.destroy', $product) }}" method="post" id="{{ $product->id }}-delete-form" class="hidden" onsubmit="return confirm('Delete this product?')">
+                @csrf
+                @method('DELETE')
+            </form>
+        @endif
+    @endcan
+</article>

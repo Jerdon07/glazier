@@ -1,35 +1,26 @@
-<x-auth-layout>
-    <form action="/login" method="post">
-        <fieldset class="fieldset mx-auto mt-16 bg-base-100 border-base-300 rounded-box w-xs border p-4">
-            <legend class="fieldset-legend">Login</legend>
+<x-auth-layout title="Sign in">
+    <form action="/login" method="post" class="rounded-box border border-base-300 bg-base-100 p-6">
+        @csrf
 
-            @csrf
+        <h1 class="text-lg font-semibold">Welcome back</h1>
+        <p class="mb-6 text-sm text-base-content/70">Sign in to see today's menu.</p>
 
-            <label for="email" class="label">Email</label>
-            <input 
-                type="email" 
-                name="email" 
-                class="input @error('email') input-error @enderror" 
-                value="{{ old('email') }}"
-                placeholder="Email" 
-                required
-            />
-            <x-error name="email" />
-            
-            <label for="password" class="label">Password</label>
-            <input 
-                type="password" 
-                name="password" 
-                class="input @error('password') input-error @enderror" 
-                placeholder="Password" 
-                required 
-            />
-            <x-error name="password" />
+        <div class="space-y-4">
+            <x-field name="email" label="Email">
+                <input type="email" name="email" id="email" autocomplete="email" value="{{ old('email') }}" placeholder="you@example.com" required
+                    class="input w-full @error('email') input-error @enderror" />
+            </x-field>
 
-            <button class="btn btn-neutral mt-4">Login</button>
+            <x-field name="password" label="Password">
+                <input type="password" name="password" id="password" autocomplete="current-password" placeholder="••••••••" required
+                    class="input w-full @error('password') input-error @enderror" />
+            </x-field>
+        </div>
 
-            <p class="text-end text-xs mt-2">Don't have an account? <a href="/register" class="font-bold hover:underline">Click here!</a></p>
-            
-        </fieldset>
+        <button class="btn btn-primary mt-6 w-full">Login</button>
     </form>
+
+    <p class="mt-4 text-center text-sm text-base-content/70">
+        New here? <a href="/register" class="link font-medium text-base-content">Create an account</a>
+    </p>
 </x-auth-layout>

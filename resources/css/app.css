@@ -1,6 +1,46 @@
 @import 'tailwindcss';
 @plugin "daisyui" {
-  themes: light, dark --default --prefersdark, halloween;
+  themes: false;
+}
+
+/* Glazier: warm cream base, cocoa neutrals, one strawberry-glaze accent. */
+@plugin "daisyui/theme" {
+  name: "glazier";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: oklch(99% 0.008 80);
+  --color-base-200: oklch(96.5% 0.014 75);
+  --color-base-300: oklch(91% 0.02 70);
+  --color-base-content: oklch(27% 0.035 45);
+
+  --color-primary: oklch(58% 0.17 15);
+  --color-primary-content: oklch(98% 0.01 15);
+  --color-secondary: oklch(36% 0.05 45);
+  --color-secondary-content: oklch(97% 0.01 75);
+  --color-accent: oklch(80% 0.12 80);
+  --color-accent-content: oklch(28% 0.04 50);
+  --color-neutral: oklch(30% 0.035 45);
+  --color-neutral-content: oklch(96% 0.012 75);
+
+  --color-info: oklch(62% 0.08 230);
+  --color-info-content: oklch(98% 0.01 230);
+  --color-success: oklch(58% 0.11 150);
+  --color-success-content: oklch(98% 0.01 150);
+  --color-warning: oklch(76% 0.14 70);
+  --color-warning-content: oklch(28% 0.05 60);
+  --color-error: oklch(55% 0.19 28);
+  --color-error-content: oklch(98% 0.01 28);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -9,4 +49,8 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+    [x-cloak] { display: none !important; }
 }

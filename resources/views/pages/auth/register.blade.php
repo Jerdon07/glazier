@@ -1,46 +1,31 @@
-<x-auth-layout>
-    <form action="/register" method="post">
-        <fieldset class="fieldset mx-auto mt-4 bg-base-100 border-base-300 rounded-box w-xs border p-4">
-            <legend class="fieldset-legend">Register</legend>
+<x-auth-layout title="Create account">
+    <form action="/register" method="post" class="rounded-box border border-base-300 bg-base-100 p-6">
+        @csrf
 
-            @csrf
+        <h1 class="text-lg font-semibold">Create your account</h1>
+        <p class="mb-6 text-sm text-base-content/70">Get notified when new flavours hit the counter.</p>
 
-            <label for="name" class="label">Name</label>
-            <input 
-                type="text" 
-                name="name" 
-                class="input @error('name') input-error @enderror" 
-                value="{{ old('name') }}"
-                placeholder="Name" 
-                required 
-            />
-            <x-error name="name" />
+        <div class="space-y-4">
+            <x-field name="name" label="Name">
+                <input type="text" name="name" id="name" autocomplete="name" value="{{ old('name') }}" placeholder="Juan dela Cruz" required
+                    class="input w-full @error('name') input-error @enderror" />
+            </x-field>
 
-            <label for="email" class="label">Email</label>
-            <input 
-                type="email" 
-                name="email" 
-                class="input @error('email') input-error @enderror"
-                value="{{ old('email') }}" 
-                placeholder="Email" 
-                required 
-            />
-            <x-error name="email" />
-            
-            <label for="password" class="label">Password</label>
-            <input 
-                type="password" 
-                name="password" 
-                class="input @error('password') input-error @enderror" 
-                placeholder="Password" 
-                required 
-            />
-            <x-error name="password" />
-            
-            <button data-test="register-button" class="btn btn-neutral mt-4">Register</button>
+            <x-field name="email" label="Email">
+                <input type="email" name="email" id="email" autocomplete="email" value="{{ old('email') }}" placeholder="you@example.com" required
+                    class="input w-full @error('email') input-error @enderror" />
+            </x-field>
 
-            <p class="text-end text-xs mt-2">Already have an account? <a href="/login" class="font-bold hover:underline">Sign in!</a></p>
+            <x-field name="password" label="Password">
+                <input type="password" name="password" id="password" autocomplete="new-password" placeholder="••••••••" required
+                    class="input w-full @error('password') input-error @enderror" />
+            </x-field>
+        </div>
 
-        </fieldset>
+        <button data-test="register-button" class="btn btn-primary mt-6 w-full">Register</button>
     </form>
+
+    <p class="mt-4 text-center text-sm text-base-content/70">
+        Already have an account? <a href="/login" class="link font-medium text-base-content">Sign in</a>
+    </p>
 </x-auth-layout>
